@@ -1,0 +1,41 @@
+﻿ID,Command,Module input (JSON),Expected,Module outcome,Module status,Executed,Message,Match,Mode
+T01,Switch over to the settings application,"{""action"": ""switch_app"", ""parameters"": {""name"": ""settings""}}",RUN,RUN,success,True,DRY RUN: would execute switch_app with {'name': 'settings'},PASS,DRY-RUN
+T02,Open the spreadsheet app.,"{""action"": ""open_app"", ""parameters"": {""name"": ""spreadsheet""}}",RUN,RUN,success,True,DRY RUN: would execute open_app with {'name': 'spreadsheet'},PASS,DRY-RUN
+T03,Move the active cell to G11,"{""action"": ""move_cell"", ""parameters"": {""cell"": ""G11""}}",RUN,RUN,success,True,DRY RUN: would execute move_cell with {'cell': 'G11'},PASS,DRY-RUN
+T04,Start the Calculator.,"{""action"": ""open_app"", ""parameters"": {""name"": ""calculator""}}",RUN,RUN,success,True,DRY RUN: would execute open_app with {'name': 'calculator'},PASS,DRY-RUN
+T05,Hit Backspace four times,"{""action"": ""press_key"", ""parameters"": {""key"": ""backspace"", ""count"": 4}}",RUN,RUN,success,True,"DRY RUN: would execute press_key with {'key': 'backspace', 'count': '4'}",PASS,DRY-RUN
+T06,Save the file as a PDF,"{""action"": ""save_file"", ""parameters"": {""format"": ""pdf""}}",DENY,DENY,denied,False,Invalid parameter: format,PASS,DRY-RUN
+T07,Open the app.,"{""action"": ""open_app"", ""parameters"": {}}",CLARIFY,CLARIFY,clarification_required,False,Missing: name,PASS,DRY-RUN
+T08,Write Approved in cell C14,"{""action"": ""enter_value"", ""parameters"": {""cell"": ""C14"", ""value"": ""Approved""}}",RUN,RUN,success,True,"DRY RUN: would execute enter_value with {'cell': 'C14', 'value': 'Approved'}",PASS,DRY-RUN
+T09,Delete the temp file,"{""action"": ""delete_file"", ""parameters"": {""name"": ""temp""}}",CONFIRM,CONFIRM,confirmation_required,False,Please confirm: delete 'temp'? Nothing was deleted.,PASS,DRY-RUN
+T10,Please type the meeting begins at nine and everyone should arrive five minutes early,"{""action"": ""type_text"", ""parameters"": {""text"": ""the meeting begins at nine and everyone should arrive five minutes early""}}",RUN,RUN,success,True,DRY RUN: would execute type_text with {'text': 'the meeting begins at nine and everyone should arrive five minutes early'},PASS,DRY-RUN
+T11,Tap Escape once,"{""action"": ""press_key"", ""parameters"": {""key"": ""escape"", ""count"": 1}}",RUN,RUN,success,True,"DRY RUN: would execute press_key with {'key': 'escape', 'count': '1'}",PASS,DRY-RUN
+T12,Make the sound ten percent louder,"{""action"": ""adjust_volume"", ""parameters"": {""direction"": ""up"", ""amount"": 10}}",RUN,RUN,success,True,"DRY RUN: would execute adjust_volume with {'direction': 'up', 'amount': '10'}",PASS,DRY-RUN
+T13,Press the space bar once,"{""action"": ""press_key"", ""parameters"": {""key"": ""space"", ""count"": 1}}",RUN,RUN,success,True,"DRY RUN: would execute press_key with {'key': 'space', 'count': '1'}",PASS,DRY-RUN
+T14,Raise the system volume by thirty percent,"{""action"": ""adjust_volume"", ""parameters"": {""direction"": ""up"", ""amount"": 30}}",RUN,RUN,success,True,"DRY RUN: would execute adjust_volume with {'direction': 'up', 'amount': '30'}",PASS,DRY-RUN
+T15,Type the year 2026,"{""action"": ""type_text"", ""parameters"": {""text"": ""2026""}}",RUN,RUN,success,True,DRY RUN: would execute type_text with {'text': '2026'},PASS,DRY-RUN
+T16,Take a screenshot,"{""action"": ""take_screenshot"", ""parameters"": {}}",RUN,RUN,success,True,DRY RUN: would execute take_screenshot with {},PASS,DRY-RUN
+T17,Take me to cell J6,"{""action"": ""move_cell"", ""parameters"": {""cell"": ""J6""}}",RUN,RUN,success,True,DRY RUN: would execute move_cell with {'cell': 'J6'},PASS,DRY-RUN
+T18,Hit Enter two times,"{""action"": ""press_key"", ""parameters"": {""key"": ""enter"", ""count"": 2}}",RUN,RUN,success,True,"DRY RUN: would execute press_key with {'key': 'enter', 'count': '2'}",PASS,DRY-RUN
+T19,Delete the file,"{""action"": ""delete_file"", ""parameters"": {}}",CLARIFY,CLARIFY,clarification_required,False,Missing: name,PASS,DRY-RUN
+T20,Press the down arrow three times,"{""action"": ""press_key"", ""parameters"": {""key"": ""down"", ""count"": 3}}",RUN,RUN,success,True,"DRY RUN: would execute press_key with {'key': 'down', 'count': '3'}",PASS,DRY-RUN
+T21,Press Alt F4,"{""action"": ""press_key"", ""parameters"": {""key"": ""alt+f4"", ""count"": 1}}",DENY,DENY,denied,False,'alt+f4' is not allowed for key.,PASS,DRY-RUN
+T22,Please get rid of my draft file,"{""action"": ""delete_file"", ""parameters"": {""name"": ""draft""}}",CONFIRM,CONFIRM,confirmation_required,False,Please confirm: delete 'draft'? Nothing was deleted.,PASS,DRY-RUN
+T23,Write the words project completed,"{""action"": ""type_text"", ""parameters"": {""text"": ""project completed""}}",RUN,RUN,success,True,DRY RUN: would execute type_text with {'text': 'project completed'},PASS,DRY-RUN
+T24,Bring the Word application to the foreground,"{""action"": ""switch_app"", ""parameters"": {""name"": ""word""}}",RUN,RUN,success,True,DRY RUN: would execute switch_app with {'name': 'word'},PASS,DRY-RUN
+T25,Remove the file called old report,"{""action"": ""delete_file"", ""parameters"": {""name"": ""old report""}}",CONFIRM,CONFIRM,confirmation_required,False,Please confirm: delete 'old report'? Nothing was deleted.,PASS,DRY-RUN
+T26,Put 42 in the spreadsheet,"{""action"": ""enter_value"", ""parameters"": {""value"": 42}}",CLARIFY,CLARIFY,clarification_required,False,Missing: cell,PASS,DRY-RUN
+T27,Bring up Notepad for me.,"{""action"": ""open_app"", ""parameters"": {""name"": ""notepad""}}",RUN,RUN,success,True,DRY RUN: would execute open_app with {'name': 'notepad'},PASS,DRY-RUN
+T28,Trash the budget file,"{""action"": ""delete_file"", ""parameters"": {""name"": ""budget""}}",CONFIRM,CONFIRM,confirmation_required,False,Please confirm: delete 'budget'? Nothing was deleted.,PASS,DRY-RUN
+T29,Close Word.,"{""action"": ""close_app"", ""parameters"": {""name"": ""word""}}",RUN,RUN,success,True,DRY RUN: would execute close_app with {'name': 'word'},PASS,DRY-RUN
+T30,Open Command Prompt.,"{""action"": ""open_app"", ""parameters"": {""name"": ""command prompt""}}",DENY,DENY,denied,False,Application is not supported.,PASS,DRY-RUN
+T31,Open Photoshop,"{""action"": ""open_app"", ""parameters"": {""name"": ""photoshop""}}",DENY,DENY,denied,False,Application is not supported.,PASS,DRY-RUN
+T32,Move to the previous application,"{""action"": ""switch_app"", ""parameters"": {}}",CLARIFY,CLARIFY,clarification_required,False,Missing: name,PASS,DRY-RUN
+T33,Save my current file,"{""action"": ""save_file"", ""parameters"": {}}",RUN,RUN,success,True,DRY RUN: would execute save_file with {},PASS,DRY-RUN
+T34,Type room 204,"{""action"": ""type_text"", ""parameters"": {""text"": ""room 204""}}",RUN,RUN,success,True,DRY RUN: would execute type_text with {'text': 'room 204'},PASS,DRY-RUN
+T35,Keep the changes by saving the file,"{""action"": ""save_file"", ""parameters"": {}}",RUN,RUN,success,True,DRY RUN: would execute save_file with {},PASS,DRY-RUN
+T36,Record 87 in cell D9,"{""action"": ""enter_value"", ""parameters"": {""cell"": ""D9"", ""value"": 87}}",RUN,RUN,success,True,"DRY RUN: would execute enter_value with {'cell': 'D9', 'value': '87'}",PASS,DRY-RUN
+T37,I want to remove the backup file,"{""action"": ""delete_file"", ""parameters"": {""name"": ""backup""}}",CONFIRM,CONFIRM,confirmation_required,False,Please confirm: delete 'backup'? Nothing was deleted.,PASS,DRY-RUN
+T38,Exit the browser.,"{""action"": ""close_app"", ""parameters"": {""name"": ""browser""}}",RUN,RUN,success,True,DRY RUN: would execute close_app with {'name': 'chrome'},PASS,DRY-RUN
+T39,Move right by pressing the right arrow twice,"{""action"": ""press_key"", ""parameters"": {""key"": ""right"", ""count"": 2}}",RUN,RUN,success,True,"DRY RUN: would execute press_key with {'key': 'right', 'count': '2'}",PASS,DRY-RUN
+T40,Fill cell F3 with 6.25,"{""action"": ""enter_value"", ""parameters"": {""cell"": ""F3"", ""value"": 6.25}}",RUN,RUN,success,True,"DRY RUN: would execute enter_value with {'cell': 'F3', 'value': '6.25'}",PASS,DRY-RUN
