@@ -41,8 +41,8 @@ if __name__ == "__main__":
         '{"action":"open_app","parameters":{"name":"notepad"}}',
         dry_run=True))
 #  APP----
-if __name__ == "__main__":
-    print(process_request('{"action":"open_app","parameters":{"app_name":"door"}}'))
+# if __name__ == "__main__":
+#     print(process_request('{"action":"open_app","parameters":{"app_name":"door"}}'))
 
 # VOLUME----
 
@@ -51,8 +51,8 @@ if __name__ == "__main__":
 
 # BRIGHTNESS----
 
-# if __name__ == "__main__":
-#     print(process_request('{"action":"brightness","parameters":{"direction":"up","amount":10}}'))
+if __name__ == "__main__":
+    print(process_request('{"action":"brightness","parameters":{"direction":"up","amount":10}}'))
 
 # KEY PRESS----
 

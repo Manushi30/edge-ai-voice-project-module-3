@@ -122,3 +122,5 @@
 2026-12-18 16:29:44,102 INFO action=close_app params={'name': 'browser'} status=success msg=DRY RUN: would execute close_app with {'name': 'chrome'}
 2026-12-18 16:29:44,102 INFO action=press_key params={'key': 'right', 'count': 2} status=success msg=DRY RUN: would execute press_key with {'key': 'right', 'count': '2'}
 2026-12-18 16:29:44,103 INFO action=enter_value params={'cell': 'F3', 'value': '***'} status=success msg=DRY RUN: would execute enter_value with {'cell': 'F3', 'value': '6.25'}
+2026-12-21 12:46:32,764 INFO action=open_app params={'name': 'notepad'} status=success msg=DRY RUN: would execute open_app with {'name': 'notepad'}
+2026-12-21 12:46:32,765 INFO action=open_app params={'app_name': 'door'} status=denied msg=Application is not supported.
