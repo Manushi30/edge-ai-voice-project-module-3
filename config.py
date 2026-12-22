@@ -54,12 +54,12 @@ ALIASES = {
 }
 
 ACTIONS = {
-    "open_app": ({"name": str}, {}),
-    "type_text": ({"text": str}, {}),
-    "press_key": ({"key": str}, {"count": int}),
-    "adjust_volume": ({"direction": str, "amount": int}, {}),
-    "brightness": ({"direction": str, "amount": int}, {}),
-    "enter_value": ({"cell": str, "value": (str, int, float)}, {}),
+    "open_app": {"name": str},
+    "type_text": {"text": str},
+    "press_key": {"key": str, "count": int},
+    "adjust_volume": {"direction": str, "amount": int},
+    "brightness": {"direction": str, "amount": int},
+    "enter_value": {"cell": str, "value": (str, int, float)},
 }
 
 ALLOWED_KEYS = {
@@ -78,9 +78,14 @@ ALLOWED_KEYS = {
     "home",
     "end",
 }
+
 CHOICES = {
     "press_key": {"key": ALLOWED_KEYS},
     "adjust_volume": {"direction": {"up", "down"}},
     "brightness": {"direction": {"up", "down"}},
 }
-RANGES = {"count": (1, 100), "amount": (1, 100), "max_results": (1, 50)}
+
+RANGES = {
+    "count": (1, 100),
+    "amount": (1, 100),
+}

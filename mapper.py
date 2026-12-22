@@ -1,20 +1,29 @@
 import platform
 
-if platform.system() == "Darwin":
-    from executor import macos as a
-
-elif platform.system() == "Windows":
-    from executor import actions as a
-
-else:
-    raise RuntimeError("Unsupported operating system")
+from response import Rejected
 
 
-TABLE = {
-    "open_app": a.open_app,
-    "type_text": a.type_text,
-    "press_key": a.press_key,
-    "adjust_volume": a.adjust_volume,
-    "brightness": a.brightness,
-    "enter_value": a.enter_value,
-}
+def get_handler(action):
+
+    if platform.system() == "Darwin":
+        from executor import macos as executor
+
+    elif platform.system() == "Windows":
+        from executor import windows as executor
+
+    else:
+        raise Rejected("failed", "Unsupported operating system.")
+
+    table = {
+        "open_app": executor.open_app,
+        "type_text": executor.type_text,
+        "press_key": executor.press_key,
+        "adjust_volume": executor.adjust_volume,
+        "brightness": executor.brightness,
+        "enter_value": executor.enter_value,
+    }
+
+    if action not in table:
+        raise Rejected("denied", "Unsupported action.")
+
+    return table[action]

@@ -15,37 +15,65 @@ ACTION_MAP = {
 
 def adapt_response(raw):
 
-    data = json.loads(raw) if isinstance(raw, str) else raw
+    try:
+        data = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
 
-    if not isinstance(data, dict):
-        raise ValueError("Invalid response")
+    except ValueError:
+        raise Rejected("denied", "Invalid JSON.")
 
-    if data.get("status") != "success":
-        raise ValueError(data.get("message") or "Command is not executable")
+    if not isinstance(data, dict) or set(data) != {"status", "commands", "message"}:
+        raise Rejected("denied", "Invalid Module 2 response.")
 
-    commands = data.get("commands")
+    status = data["status"]
+    commands = data["commands"]
+    message = data["message"]
 
-    if not isinstance(commands, list) or not commands:
-        raise ValueError("No commands received")
+    if not isinstance(commands, list):
+        raise Rejected("denied", "Expected a list of commands.")
+
+    if status in ("denied", "needs_clarification", "needs_confirmation"):
+
+        if (
+            not isinstance(message, str)
+            or not message.strip()
+            or bool(commands) != (status == "needs_confirmation")
+        ):
+            raise Rejected("denied", "Invalid non-executable response.")
+
+        raise Rejected(status, message)
+
+    if status != "success" or not commands or message is not None:
+        raise Rejected("denied", "Invalid success response.")
 
     converted = []
 
     for command in commands:
 
-        action = command["action"]
-        params = command["parameters"].copy()
+        if not isinstance(command, dict) or set(command) != {"action", "parameters"}:
+            raise Rejected("denied", "Invalid command.")
 
-        if action not in ACTION_MAP:
-            raise ValueError(f"Unsupported action: {action}")
+        action = command["action"]
+        params = command["parameters"]
+
+        if not isinstance(action, str) or action not in ACTION_MAP:
+            raise Rejected("denied", "Unsupported action.")
+
+        if not isinstance(params, dict):
+            raise Rejected("denied", "Parameters must be an object.")
+
+        params = dict(params)
 
         if action == "app.open":
+
+            if "application" not in params or "name" in params:
+                raise Rejected("denied", "Expected application parameter.")
+
             params["name"] = params.pop("application")
 
-        mapped_action = ACTION_MAP[action]
+        native_action = ACTION_MAP[action]
 
-        # Validate before executing anything
-        validate(mapped_action, params)
-
-        converted.append({"action": mapped_action, "parameters": params})
+        converted.append(
+            {"action": native_action, "parameters": validate(native_action, params)}
+        )
 
     return converted
