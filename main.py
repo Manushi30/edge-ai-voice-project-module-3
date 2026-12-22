@@ -3,9 +3,14 @@ from parser import parse
 from validator import validate
 from mapper import TABLE
 from response import Rejected, make
+import json
+from adapter import adapt_response
 
-logging.basicConfig(filename="module3.log", level=logging.INFO,
-                    format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    filename="module3.log",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+)
 
 
 def process_request(raw, dry_run=False):
@@ -29,32 +34,83 @@ def process_request(raw, dry_run=False):
         result = make("failed", action, "Something went wrong.")
 
     safe = {k: ("***" if k in ("text", "value") else v) for k, v in params.items()}
-    logging.info("action=%s params=%s status=%s msg=%s",
-                 action, safe, result["status"], result["message"])
+    logging.info(
+        "action=%s params=%s status=%s msg=%s",
+        action,
+        safe,
+        result["status"],
+        result["message"],
+    )
     return result
 
 
-if __name__ == "__main__":
+def process_module2_response(raw, dry_run=False):
+
+    try:
+        commands = adapt_response(raw)
+
+    except Rejected as e:
+        return {"status": e.status, "message": str(e), "results": []}
+
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        return {"status": "denied", "message": str(e), "results": []}
+
+    results = []
+
+    for command in commands:
+
+        result = process_request(json.dumps(command), dry_run=dry_run)
+
+        results.append(result)
+
+        if result["status"] != "success":
+            return {
+                "status": result["status"],
+                "message": result["message"],
+                "results": results,
+            }
+
+    return {"status": "success", "results": results}
+
     # Demo: dry_run=True hai, to kuch asli mein nahi chalega.
     # Asli mein chalane ke liye dry_run=True hata do.
-    print(process_request(
-        '{"action":"open_app","parameters":{"name":"notepad"}}',
-        dry_run=True))
-#  APP----
-# if __name__ == "__main__":
-#     print(process_request('{"action":"open_app","parameters":{"app_name":"door"}}'))
+    print(
+        process_request(
+            '{"action":"open_app","parameters":{"name":"notepad"}}', dry_run=True
+        )
+    )
+    #  APP----
+    # if __name__ == "__main__":
+    #     print(process_request('{"action":"open_app","parameters":{"app_name":"door"}}'))
 
-# VOLUME----
+    # VOLUME----
 
-# if __name__ == "__main__":
-#     print(process_request('{"action":"volume","parameters":{"direction":"up","steps":2}}'))
+    # if __name__ == "__main__":
+    #     print(process_request('{"action":"volume","parameters":{"direction":"up","steps":2}}'))
 
-# BRIGHTNESS----
+    # BRIGHTNESS----
 
-if __name__ == "__main__":
-    print(process_request('{"action":"brightness","parameters":{"direction":"up","amount":10}}'))
+    print(
+        process_request(
+            '{"action":"brightness","parameters":{"direction":"up","amount":10}}'
+        )
+    )
+
 
 # KEY PRESS----
 
 # if __name__ == "__main__":
 #     print(process_request('{"action":"press_key","parameters":{"key":"space"}}'))
+if __name__ == "__main__":
+    response = {
+        "status": "success",
+        "commands": [
+            {
+                "action": "system.brightness",
+                "parameters": {"direction": "down", "amount": 20},
+            }
+        ],
+        "message": None,
+    }
+
+    print(json.dumps(process_module2_response(response, dry_run=False), indent=4))

@@ -1,0 +1,10 @@
+pyautogui
+pyperclip
+pytest
+
+pyobjc-framework-Cocoa; sys_platform == "darwin"
+
+pygetwindow; sys_platform == "win32"
+screen-brightness-control; sys_platform == "win32"
+psutil; sys_platform == "win32"
+send2trash; sys_platform == "win32"
